@@ -21,6 +21,13 @@ build/
 
 To change the target platforms, update `_SUPPORTED_PLATFORMS` in **build.py**.
 
+On an ARM machine (for example a Mac with Apple silicon), `--platform linux/amd64` runs Go under QEMU emulation, and the Go build can crash with `marked free object in span`. Go cross-compiles every target, so build natively with the arm64 Go download instead:
+
+```bash
+sed 's/linux-amd64\.tar\.gz/linux-arm64.tar.gz/g' Dockerfile | docker build --platform linux/arm64 -t soulgalore/webpagereplaybuilder -f - .
+docker run --platform linux/arm64 -v "$(pwd)":/output soulgalore/webpagereplaybuilder
+```
+
 ## Pinned dependencies
 
 The [webpagereplay](https://chromium.googlesource.com/webpagereplay) repository is pinned to a specific commit in the Dockerfile to ensure reproducible builds:
